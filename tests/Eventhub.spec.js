@@ -7,7 +7,7 @@ for (const data of testdata) {
         try{
         const page = await context.newPage();
         const POMCall = new POM(page)
-        await POMCall.getlogin.launchurl();//Login page
+        await POMCall.getlogin.launchurl();//Login pages
         await POMCall.getlogin.getloginpage(data.username, data.passwords);
         await POMCall.getdash.userverification(data.email);
         await POMCall.getdash.Eventsearch(data.Eventname);
