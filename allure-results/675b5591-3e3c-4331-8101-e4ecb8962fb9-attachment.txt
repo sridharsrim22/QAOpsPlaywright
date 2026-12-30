@@ -1,0 +1,4 @@
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEwNDExLCJlbWFpbCI6InNyaWRoYXJzcmltMjJAZ21haWwuY29tIiwiaWF0IjoxNzk4Mjk0MjY0LCJleHAiOjE3OTg4OTkwNjR9.AMBFe-0GpeHo32R7nt49bv6MrZjpx7sx-5-et1I42Rc
+Token exists: true
+Token matches: true
+Current URL: https://eventhub.rahulshettyacademy.com/login

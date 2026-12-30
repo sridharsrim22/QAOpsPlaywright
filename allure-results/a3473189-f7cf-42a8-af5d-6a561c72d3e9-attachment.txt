@@ -1,0 +1,3 @@
+Event Found: SriTest
+locator('div.grid').locator('p:has-text("$555")')
+Total Head count:5

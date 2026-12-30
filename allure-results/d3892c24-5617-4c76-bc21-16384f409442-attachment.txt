@@ -1,0 +1,3 @@
+Event Found: SriTest
+locator('div.grid').filter({ has: getByText('Price per ticket', { exact: true }) }).locator('p').nth(1)
+Total Head count:5

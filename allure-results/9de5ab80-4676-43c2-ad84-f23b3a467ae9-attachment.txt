@@ -1,0 +1,3 @@
+Event Found: SriTest
+getByRole('paragraph').filter({ hasText: '$' })
+Total Head count:5
