@@ -15,7 +15,7 @@ for (const data of testdata) {
         }
         finally
         {
-            await context.close();//Text Get Change
+            await context.close();//New Event close the browser context after each test to ensure isolation and prevent resource leaks.
         }
 
     })
