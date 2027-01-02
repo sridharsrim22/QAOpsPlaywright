@@ -7,12 +7,12 @@ class Loginpage {
 
     }
 
-    async launchurl() {
+    async openLoginPage() {
         await this.page.goto('https://eventhub.rahulshettyacademy.com/login');
 
     }
 
-    async getloginpage(username, passwords) {
+    async login(username, passwords) {
 
         await this.username.fill(username);
         await this.passwords.fill(passwords);

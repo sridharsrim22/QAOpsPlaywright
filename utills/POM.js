@@ -1,27 +1,27 @@
 const { Loginpage } = require("../utills/Loginpage")
-const { dashboardpage } = require("../utills/dashboardpage")
-const { Eventbooking } = require("../utills/Eventbooking")
+const { DashboardPage } = require("../utills/dashboardpage")
+const { EventBookingPage } = require("../utills/Eventbooking")
 class POM {
     constructor(page) {
         this.page=page;
         this.Logins = new Loginpage(page)
-        this.dashboard = new dashboardpage(page)
-        this.Eventbook = new Eventbooking(page)
+        this.dashboard = new DashboardPage(page)
+        this.eventBooking = new EventBookingPage(page)
     }
 
-    get getlogin()
+    get loginPage()
     {
         return this.Logins;
     }
 
-    get getdash()
+    get dashboardPage()
     {
         return this.dashboard;
     }
 
-    get getbook()
+    get bookingPage()
     {
-        return this.Eventbook;
+        return this.eventBooking;
     }
 }
 

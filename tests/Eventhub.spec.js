@@ -7,11 +7,11 @@ for (const data of testdata) {
         try{
         const page = await context.newPage();
         const POMCall = new POM(page);
-        await POMCall.getlogin.launchurl();
-        await POMCall.getlogin.getloginpage(data.username, data.passwords);
-        await POMCall.getdash.userverification(data.email);
-        await POMCall.getdash.Eventsearch(data.Eventname);
-        await POMCall.getbook.getbooking(data.Name, data.email, data.Mobilenumber);
+        await POMCall.loginPage.openLoginPage();
+        await POMCall.loginPage.login(data.username, data.passwords);
+        await POMCall.dashboardPage.verifyLoggedInUser(data.email);
+        await POMCall.dashboardPage.searchAndOpenEvent(data.Eventname);
+        await POMCall.bookingPage.bookTickets(data.Name, data.email, data.Mobilenumber);
         }
         finally
         {

@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class dashboardpage {
+class DashboardPage {
 
     constructor(page) {
         this.page = page;
@@ -10,30 +10,30 @@ class dashboardpage {
 
     }
 
-    async userverification(email) {
+    async verifyLoggedInUser(email) {
         await expect(this.loginaccountname).toHaveText(email,{ignoreCase:true});
         await expect(this.logoutbutton).toBeVisible()
         await this.page.waitForLoadState('load');
 
     }
 
-    async Eventsearch(Eventname) {
+    async searchAndOpenEvent(eventName) {
         const eventload = await this.events.locator('h3').first();
         await expect(eventload).toBeVisible();
         const eventcount = await this.events.count();
-        let Eventfound = false;
+        let eventFound = false;
         for (let i = 0; i < eventcount; i++) {
             const eventnames = await this.events.nth(i).locator('h3').first().textContent();
             let event = this.events.nth(i);
-            if (eventnames.trim() === Eventname) {
+            if (eventnames.trim() === eventName) {
                 await event.locator(".flex.items-center").getByRole('link', { name: 'Book Now' }).click();
-                Eventfound = true;
-                console.log("Event Found:", Eventname);
+                eventFound = true;
+                console.log("Event Found:", eventName);
                 break;
             }
 
         }
-        expect(Eventfound).toBeTruthy();
+        expect(eventFound).toBeTruthy();
 
 
     }
@@ -43,4 +43,4 @@ class dashboardpage {
 
 }
 
-module.exports = { dashboardpage }
+module.exports = { DashboardPage }

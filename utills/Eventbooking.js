@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test")
-class Eventbooking {
+class EventBookingPage {
     constructor(page) {
         this.page = page;
         this.bookigasserts = page.getByRole('heading', { name: 'Book Tickets', exact: true });
@@ -11,7 +11,7 @@ class Eventbooking {
         this.ticketadd = page.getByRole('button', { name: '+', exact: true });
     }
 
-    async getbooking(Name, email, Mobilenumber) {
+    async bookTickets(fullName, email, mobileNumber) {
         await expect(this.bookigasserts).toBeVisible();
         const price = await this.ticketprice.innerText();
         console.log(price);
@@ -22,16 +22,16 @@ class Eventbooking {
 
         }
         console.log("Total Head count:" + totalheadcount);
-        await this.bookingname.fill(Name);
+        await this.bookingname.fill(fullName);
         await this.email.fill(email);
-        await this.phonenumber.fill(Mobilenumber);
+        await this.phonenumber.fill(mobileNumber);
         await this.bookingconfirmationbutton.click();
 
 
     }
 }
 
-module.exports = { Eventbooking }
+module.exports = { EventBookingPage }
 
 
 
