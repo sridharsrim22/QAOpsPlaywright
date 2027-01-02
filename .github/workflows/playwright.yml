@@ -3,9 +3,9 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
+
+  workflow_dispatch:
 
 permissions:
   id-token: write
@@ -17,30 +17,56 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # Step 1: Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      # Step 2: Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: lts/*
 
+      # Step 3: Install dependencies
       - name: Install dependencies
         run: npm ci
 
+      # Step 4: Verify Azure variables
+      - name: Verify Azure Variables
+        shell: bash
+        env:
+          CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
+        run: |
+          test -n "$CLIENT_ID" || { echo "Missing AZURE_CLIENT_ID"; exit 1; }
+          test -n "$TENANT_ID" || { echo "Missing AZURE_TENANT_ID"; exit 1; }
+          test -n "$SUBSCRIPTION_ID" || { echo "Missing AZURE_SUBSCRIPTION_ID"; exit 1; }
+          test -n "$SERVICE_URL" || { echo "Missing PLAYWRIGHT_SERVICE_URL"; exit 1; }
+          echo "All required Azure variables are configured."
+
+      # Step 5: Azure Login using GitHub OIDC
       - name: Azure Login
         uses: azure/login@v2
         with:
+          auth-type: SERVICE_PRINCIPAL
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
+      # Step 6: Run Playwright tests on Azure
       - name: Run Playwright tests
         env:
           PLAYWRIGHT_SERVICE_URL: ${{ vars.PLAYWRIGHT_SERVICE_URL }}
         run: npx playwright test --config=playwright.service.config.js
 
-      - uses: actions/upload-artifact@v4
+      # Step 7: Upload Playwright report
+      - name: Upload Playwright Report
+        uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+          if-no-files-found: warn
