@@ -15,7 +15,7 @@ for (const data of testdata) {
         }
         finally
         {
-            await context.close();
+            await context.close();//Close the context after the test is completed to free up resources
         }
 
     })
